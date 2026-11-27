@@ -168,6 +168,16 @@ body.is-full {
   color: var(--smoke-100); background: none; border: 0; letter-spacing: .02em; cursor: pointer;
 }
 .mobile-menu a:active { opacity: .55; }
+.mobile-menu .menu-close {
+  position: fixed; width: 44px; height: 44px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.mobile-menu .menu-close span {
+  position: absolute; right: 4px; width: 26px; height: 2px; background: var(--smoke-100);
+}
+.mobile-menu .menu-close span:nth-child(1) { transform: rotate(45deg); }
+.mobile-menu .menu-close span:nth-child(2) { transform: rotate(-45deg); }
 .mobile-menu .menu-lang {
   font-family: var(--sans); font-style: normal; font-size: .85rem;
   letter-spacing: .3em; text-transform: uppercase; color: rgba(240, 239, 232, .55); margin-top: .75rem;
@@ -236,7 +246,7 @@ body.is-full {
 @media (min-width: 640px) { .contact-list > * + * { margin-top: 3rem; } }
 .contact-label {
   display: block; font-size: 9px; letter-spacing: .3em; text-transform: uppercase;
-  color: rgba(106, 106, 100, .5); margin-bottom: .5rem;
+  color: rgba(240, 239, 232, .55); margin-bottom: .5rem;
 }
 @media (min-width: 640px) { .contact-label { font-size: 10px; margin-bottom: .75rem; } }
 .contact-big {

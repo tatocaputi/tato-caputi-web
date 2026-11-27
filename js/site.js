@@ -82,6 +82,22 @@
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     };
     toggle.addEventListener('click', function () { setMenu(!open); });
+
+    /* Cruz para cerrar, dentro del menú y en el mismo lugar que el botón */
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'menu-close';
+    close.setAttribute('aria-label', 'Cerrar menú');
+    close.innerHTML = '<span></span><span></span>';
+    close.addEventListener('click', function () { setMenu(false); });
+    menu.appendChild(close);
+    var placeClose = function () {
+      var r = toggle.getBoundingClientRect();
+      close.style.top = r.top + 'px';
+      close.style.left = r.left + 'px';
+    };
+    toggle.addEventListener('click', placeClose);
+    window.addEventListener('resize', placeClose);
     menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   }
