@@ -17,6 +17,9 @@
                completo sigue saliendo de vimeo o youtube.
      anio      opcional, ej. "2026".
      oculto    opcional: true lo esconde sin borrarlo.
+     seccion   opcional: "social" lo pone en la sección Redes / Formato
+               corto, al final de la página Trabajo. Sin este campo va
+               en la grilla principal.
 
    Para agregar uno: copiá un bloque entero, pegalo donde quieras que
    aparezca y cambiá los datos. Ojo con las comas entre bloques.
@@ -93,6 +96,16 @@ window.TRABAJOS = [
     rol: { es: "Director / DoP", en: "Director / DoP" },
     youtube: "https://www.youtube.com/watch?v=h8LXtRl4CCU",
     loop: "1249740102"
+  },
+
+  /* ---- Redes / Formato corto (van al final de la página Trabajo) ---- */
+  {
+    id: "life-distrito-m",
+    titulo: "Life Distrito M",
+    rol: { es: "Camera / Edit", en: "Camera / Edit" },
+    vimeo: "1256602240",
+    anio: "2026",
+    seccion: "social"
   }
 
 ];

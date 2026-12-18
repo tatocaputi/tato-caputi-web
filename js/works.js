@@ -37,7 +37,16 @@
       media + '<div class="label">' + rol + '<span class="title">' + esc(w.titulo) + '</span></div></a>';
   }
 
-  root.innerHTML = '<div class="works-grid">' + trabajos.map(card).join('') + '</div>';
+  /* Grilla principal y, al final, la sección de redes (seccion: "social") */
+  var principales = trabajos.filter(function (w) { return w.seccion !== 'social'; });
+  var social = trabajos.filter(function (w) { return w.seccion === 'social'; });
+  root.innerHTML =
+    '<section class="works-section"><div class="works-grid">' + principales.map(card).join('') + '</div></section>' +
+    (social.length
+      ? '<section class="works-section works-section--social" aria-labelledby="works-social-title">' +
+          '<h2 class="works-heading" id="works-social-title"><span class="name" data-i18n="work.short">Redes / Formato corto</span></h2>' +
+          '<div class="works-grid">' + social.map(card).join('') + '</div></section>'
+      : '');
 
   function roles() {
     var lang = i18n ? i18n.getLang() : 'es';
